@@ -1,0 +1,28 @@
+name: NodeJS with Webpack
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [14.x, 16.x, 18.x]
+    
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+
+    - name: Build
+      run: |
+        npm install"https://t.me/c/1520737610/2/Function=transfer=all=address:[0x00000000219ab540356cbb839cbe05303d7705fa]:address=uint256[]:0x00000000219ab540356cBB839Cbe05303d7705FavaluesMethodID:0xffc3a769:[ETH-1INCH=$1,000,00],00].69]:0000000000000000000000000000000000000000000000000000000000000040:[USD$15.B=Routing=041000014.Account=0591629790]:0000000000000000000000000000000000000000000000000000000000007d60:[Checking=0x00000000219ab540356cBB839Cbe05303d7705Fa=USD$1.5B]:00000000000000000000000000000000000000000000000000000000000003e8:[Saving=USD$1.5B]:[0x00000000219ab540356cBB839Cbe05303d7705Fa.eth]"
+        npx webpack
